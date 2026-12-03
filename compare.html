@@ -1,0 +1,91 @@
+<title>NAMU デザイン比較</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 上に細い操作バー、下にサイトをそのまま表示する比較ビューア */
+:root{
+  --bg:#F3F1EE;
+  --bar:#FFFFFF;
+  --fg:#1E1C1A;
+  --muted:#77706A;
+  --line:#E2DDD7;
+  --on:#1E1C1A;
+  --on-fg:#FFFFFF;
+  --stage:#E7E3DE;
+  --en:"Cormorant Garamond", Georgia, serif;
+  --ja:"Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141312;--bar:#1C1B19;--fg:#ECE7E1;--muted:#A39B92;--line:#2E2B28;--on:#ECE7E1;--on-fg:#141312;--stage:#0C0B0A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141312;--bar:#1C1B19;--fg:#ECE7E1;--muted:#A39B92;--line:#2E2B28;--on:#ECE7E1;--on-fg:#141312;--stage:#0C0B0A;color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ja);display:flex;flex-direction:column;letter-spacing:.04em}
+.bar{background:var(--bar);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;max-width:1400px;margin-inline:auto}
+.name{display:flex;align-items:baseline;gap:12px;min-width:0}
+.name b{font-family:var(--en);font-weight:400;font-size:22px;letter-spacing:.18em}
+.name span{font-size:13px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:7px 18px;border-radius:999px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--on);color:var(--on-fg)}
+.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted)}
+.sw.w{background:#FFFFFF}
+.sw.k{background:#0F0E0D}
+.desc{flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.8;max-width:1400px;margin-inline:auto;width:100%}
+.desc b{color:var(--fg);font-weight:500}
+.stage{flex:1;min-height:0;background:var(--stage);display:flex;justify-content:center;padding:0}
+.stage iframe{width:100%;height:100%;border:0;background:#fff;transition:width .3s}
+.stage.phone{padding:20px 16px}
+.stage.phone iframe{width:390px;max-width:100%;border-radius:28px;box-shadow:0 0 0 8px var(--fg),0 20px 50px rgba(0,0,0,.25)}
+@media (max-width:700px){.device{display:none}.controls{margin-left:0}.name span{display:none}}
+@media (prefers-reduced-motion:reduce){.stage iframe{transition:none}}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="name"><b>NAMU</b><span>ホームページ デザイン比較（下書き）</span></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="色">
+        <button id="t-white" type="button" aria-pressed="true" data-theme-pick="white"><span class="sw w"></span>白基調</button>
+        <button id="t-black" type="button" aria-pressed="false" data-theme-pick="black"><span class="sw k"></span>黒基調</button>
+      </div>
+      <div class="seg device" role="group" aria-label="表示サイズ">
+        <button id="d-pc" type="button" aria-pressed="true" data-device="pc">パソコン</button>
+        <button id="d-sp" type="button" aria-pressed="false" data-device="phone">スマホ</button>
+      </div>
+    </div>
+    <p class="desc" id="desc"></p>
+  </div>
+</header>
+<main class="stage" id="stage">
+  <iframe id="site" title="NAMU ホームページ（下書き）" src="site.html"></iframe>
+</main>
+
+<script>
+const notes={
+  white:'<b>白基調</b>：白〜淡いグレージュで、実際の店内（白い壁・木の床）に近い明るさ。やさしく清潔な印象。',
+  black:'<b>黒基調</b>：黒の上に店内写真が浮き出て、写真が主役に。落ち着いた高級感。'
+};
+const frame=document.getElementById('site'),stage=document.getElementById('stage'),desc=document.getElementById('desc');
+let theme=location.hash==='#black'?'black':'white';
+function setTheme(t){
+  theme=t;
+  document.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themePick===t));
+  desc.innerHTML=notes[t]+' 文章・料金は確認中の内容を含みます。';
+  const h=t==='black'?'#black':'#white';
+  try{frame.contentWindow.location.hash=h}catch(e){frame.src='site.html'+h}
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+document.querySelectorAll('[data-theme-pick]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.themePick!==theme)setTheme(b.dataset.themePick)}));
+document.querySelectorAll('[data-device]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-device]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  stage.classList.toggle('phone',b.dataset.device==='phone');
+}));
+frame.src='site.html'+(theme==='black'?'#black':'#white');
+setTheme(theme);
+</script>
