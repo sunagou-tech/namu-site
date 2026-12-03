@@ -93,6 +93,10 @@ window.namuChecks = function namuChecks() {
     if (lines.length >= 2 && [...lines[lines.length - 1].text].length <= 2) {
       add('最後の行が短い', el, `最後の行「${lines[lines.length - 1].text}」（${lines.length}行）`);
     }
+    // <br> で区切った見出しなど、途中の行が1〜2文字だけになっていないか
+    if (el.querySelector('br')) {
+      lines.slice(0, -1).forEach((ln, k) => { if (k > 0 && [...ln.text].length <= 2) add('途中の行が短い', el, `${k + 1}行目「${ln.text}」`); });
+    }
   }
 
   /* ⑤ スクロールしても出てこない所（run.mjs が最後までスクロールしてから呼ぶ） */
