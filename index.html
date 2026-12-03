@@ -10,18 +10,21 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.jpg">
 <script>
-(function(){const r=document.documentElement;
-/* 色の切り替え：?theme=black / #black で黒。選んだ色はページを移っても続く（確認用） */
-const set=t=>{if(t==='black')r.dataset.theme='black';else delete r.dataset.theme;try{localStorage.setItem('namu-theme',t)}catch(e){}};
-const q=new URLSearchParams(location.search).get('theme');
-if(q==='black'||q==='white')set(q);else if(location.hash==='#black'||location.hash==='#white')set(location.hash.slice(1));
-else{try{if(localStorage.getItem('namu-theme')==='black')r.dataset.theme='black'}catch(e){}}
+(function(){const r=document.documentElement,q=new URLSearchParams(location.search);
+/* 確認用の切り替え：色（?theme=black）と書体（?font=mincho / thin）。選んだものはページを移っても続く */
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}};
+const set=t=>{if(t==='black')r.dataset.theme='black';else delete r.dataset.theme;ls('namu-theme',t)};
+const setFont=f=>{if(f==='mincho'||f==='thin')r.dataset.font=f;else delete r.dataset.font;ls('namu-font',f||'now')};
+const t=q.get('theme');
+if(t==='black'||t==='white')set(t);else if(location.hash==='#black'||location.hash==='#white')set(location.hash.slice(1));
+else if(ls('namu-theme')==='black')r.dataset.theme='black';
+const f=q.get('font');if(f)setFont(f);else{const s=ls('namu-font');if(s==='mincho'||s==='thin')r.dataset.font=s;}
 addEventListener('hashchange',()=>{if(location.hash==='#black'||location.hash==='#white')set(location.hash.slice(1))});
-window.namuSetTheme=set;})();
+window.namuSetTheme=set;window.namuSetFont=setFont;})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+KR:wght@300&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Marcellus&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+KR:wght@300&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -57,6 +60,7 @@ window.namuSetTheme=set;})();
   --line-green:#06C755;
   --en:"Cormorant Garamond", serif;
   --ja:"Zen Kaku Gothic New", system-ui, sans-serif;
+  --head:var(--ja); /* 見出しの書体（確認用に切り替えられる） */
   --kr:"Noto Sans KR", sans-serif;
 }
 /* ---------- 黒基調（index.html?theme=black で表示） ---------- */
@@ -87,6 +91,13 @@ html[data-theme="black"] .map{filter:grayscale(1) invert(.9) contrast(.9)}
 html[data-theme="black"] .eyebrow,html[data-theme="black"] .price-list .tag{color:var(--leaf)}
 html[data-theme="black"] .eyebrow::before{background:var(--leaf)}
 
+/* ---------- 書体の候補（?font=mincho / ?font=thin。決まったら1つに絞る） ---------- */
+html[data-font="mincho"]{--head:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Marcellus","Cormorant Garamond",serif}
+html[data-font="mincho"] .hero h1{font-weight:600}
+html[data-font="mincho"] h2,html[data-font="mincho"] h3{font-weight:500}
+html[data-font="thin"]{--head:"Noto Sans JP",system-ui,sans-serif}
+html[data-font="thin"] h1,html[data-font="thin"] h2,html[data-font="thin"] h3{font-weight:300}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--ja);font-weight:400;font-size:14px;line-height:2.1;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
@@ -97,6 +108,9 @@ a{color:inherit;text-decoration:none}
 /* 改行の調整：最後の行に1〜2文字だけ残らないように（text-wrap:pretty）、日本語は文節で折り返す（auto-phrase） */
 p,li,dd,dt,th,td,figcaption,summary,blockquote,.who,.menu-row span,.h-ja{text-wrap:pretty;word-break:auto-phrase}
 h1,h2,h3,.ja-copy,.btn{text-wrap:balance;word-break:auto-phrase}
+h1,h2,h3{font-family:var(--head)}
+/* 数字の高さをそろえる（4.95・10分・料金が上下にずれないように） */
+.hero-points b,.price,.signature .big,.voice-score strong,.news time,.menu-row span:last-child{font-variant-numeric:lining-nums}
 .nobr{white-space:nowrap}
 /* グリッドの中身が文字の長さで横に広がらないように */
 .hero > *,.signature > *,.steps > *,.price-list li > *,.features > *,.room > *,.voices > *,.care-panel > *,.col-grid > *,.concept-grid > *,.staff > *,.access > *,.faq-grid > *{min-width:0}
@@ -146,7 +160,7 @@ section{padding:140px 0}
 .hero-text{display:flex;flex-direction:column;justify-content:center;padding:56px 110px 64px max(40px,calc((100vw - 1200px)/2))}
 .hero-kicker{display:inline-block;align-self:flex-start;font-size:12.5px;letter-spacing:.16em;padding:6px 14px;border:1px solid var(--ink-3);color:var(--ink-2)}
 /* 見出しは2行で固定。文字の大きさを列の幅に合わせる（13文字＋字間） */
-.hero h1{font-family:var(--ja);font-weight:500;font-size:min(38px,calc((44vw - 150px) / 13.8));line-height:1.7;letter-spacing:.04em;margin:26px 0 18px}
+.hero h1{font-family:var(--head);font-weight:500;font-size:min(38px,calc((44vw - 150px) / 13.8));line-height:1.7;letter-spacing:.04em;margin:26px 0 18px}
 .hero .lead{max-width:28em;font-size:14px;line-height:2.1}
 .hero-points{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:520px}
 .hero-points li{padding:16px 12px;font-size:12px;line-height:1.6;color:var(--ink-2);text-wrap:wrap}
@@ -177,7 +191,7 @@ section{padding:140px 0}
 .concept-photos{position:relative;height:640px}
 .concept-photos .a{position:absolute;left:0;top:0;width:72%;height:86%}
 .concept-photos .b{position:absolute;right:0;bottom:0;width:46%;height:46%;border:10px solid #fff}
-.concept-text h2{font-family:var(--ja);font-weight:400;font-size:clamp(22px,2.3vw,30px);line-height:2;letter-spacing:.2em;margin:28px 0 36px}
+.concept-text h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,2.3vw,30px);line-height:2;letter-spacing:.2em;margin:28px 0 36px}
 .concept-text p{margin-bottom:20px;color:var(--ink-2);font-size:14.5px;line-height:2.4}
 .namu-def{display:flex;align-items:baseline;gap:18px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
 .namu-def b{font-family:var(--kr);font-weight:300;font-size:26px;color:var(--ink);letter-spacing:.1em}

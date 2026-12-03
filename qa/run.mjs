@@ -17,6 +17,8 @@ const DIST = path.join(ROOT, 'dist');
 const BREAKPOINTS = [320, 540, 840, 1140, 1280];
 const WIDTHS = BREAKPOINTS.flatMap(b => [b - 1, b, b + 1]);
 const HEIGHT = 800;
+// 確認用の書体候補もまとめて調べる（例：QA_FONTS=,mincho,thin）。空＝今の書体
+const FONTS = (process.env.QA_FONTS ?? '').split(',');
 
 const pw = await import(process.env.PW_MODULE ? pathToFileURL(process.env.PW_MODULE).href : 'playwright');
 const { chromium } = pw.default || pw;
@@ -42,13 +44,13 @@ const checks = fs.readFileSync(path.join(ROOT, 'qa/checks.js'), 'utf8');
 const browser = await chromium.launch(process.env.QA_CHANNEL ? { channel: process.env.QA_CHANNEL } : {});
 const found = new Map(); // 同じ問題を幅ごとにまとめる
 let runs = 0;
-for (const pg of pages) {
+for (const font of FONTS) for (const pg of pages) {
   for (const w of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: HEIGHT }, deviceScaleFactor: 1, isMobile: w < 768, hasTouch: w < 768 });
     const page = await ctx.newPage();
     // 外部は読まない（地図・計測）。ただし Webフォントは本番と同じ文字幅で測るために読む
     await page.route(/^https?:\/\/(?!127\.0\.0\.1|fonts\.googleapis\.com|fonts\.gstatic\.com)/, r => r.abort());
-    await page.goto(BASE + pg, { waitUntil: 'load' });
+    await page.goto(BASE + pg + (font ? `?font=${font}` : ''), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     const fontsOk = await page.evaluate(() => document.fonts.check('16px "Zen Kaku Gothic New"'));
     if (!fontsOk) { console.error('Webフォントが読み込めませんでした（ネット接続を確認）。本番と違う文字幅になるため中止します'); process.exit(2); }
@@ -63,8 +65,9 @@ for (const pg of pages) {
     const issues = await page.evaluate(() => window.namuChecks());
     for (const i of issues) {
       if (isAllowed(pg, i)) continue;
-      const key = `${pg}|${i.kind}|${i.where}`;
-      if (!found.has(key)) found.set(key, { page: pg, ...i, widths: [] });
+      const label = pg + (font ? `（書体:${font}）` : '');
+      const key = `${label}|${i.kind}|${i.where}`;
+      if (!found.has(key)) found.set(key, { page: label, ...i, widths: [] });
       found.get(key).widths.push(w);
     }
     runs++;
@@ -76,7 +79,7 @@ server.close();
 
 const list = [...found.values()];
 fs.writeFileSync(path.join(ROOT, 'qa/report.json'), JSON.stringify(list, null, 2));
-console.log(`表示チェック：${pages.length}ページ × ${WIDTHS.length}幅 = ${runs}回`);
+console.log(`表示チェック：${pages.length}ページ × ${WIDTHS.length}幅${FONTS.length > 1 ? ` × 書体${FONTS.length}種` : ''} = ${runs}回`);
 if (!list.length) { console.log('問題なし'); process.exit(0); }
 const byKind = {};
 for (const i of list) (byKind[i.kind] ||= []).push(i);

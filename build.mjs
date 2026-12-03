@@ -126,7 +126,7 @@ function loadColumns() {
 const top = read('index.html');
 const css = (top.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
 const fonts = (top.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]+>/) || [''])[0];
-const themeScript = (top.match(/<script>\s*\(function\(\)\{const r=document\.documentElement;[\s\S]*?<\/script>/) || [''])[0];
+const themeScript = (top.match(/<script>\s*\(function\(\)\{const r=document\.documentElement[\s\S]*?<\/script>/) || [''])[0];
 const headerHtml = (top.match(/<header class="header"[\s\S]*?<\/header>/) || [''])[0];
 const footerHtml = (top.match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
 const stickyHtml = (top.match(/<nav class="sticky-cta"[\s\S]*?<\/nav>/) || [''])[0];
@@ -238,19 +238,24 @@ const PREVIEW_BODY = `<div class="pv-switch" role="group" aria-label="色の確�
   <span>確認用</span>
   <button type="button" data-t="white">白</button>
   <button type="button" data-t="black">黒</button>
+  <span class="pv-sep">書体</span>
+  <button type="button" data-f="now">今</button>
+  <button type="button" data-f="mincho">明朝</button>
+  <button type="button" data-f="thin">細</button>
 </div>
 <style>
 .pv-switch{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 14px;background:#fff;color:#1E1C1A;border:1px solid #DDD6CE;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.15);font:12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.08em}
 .pv-switch span{margin-right:6px;color:#77706A}
+.pv-switch .pv-sep{margin:0 2px 0 10px;padding-left:10px;border-left:1px solid #DDD6CE}
 .pv-switch button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px}
 .pv-switch button[aria-pressed="true"]{background:#1E1C1A;color:#fff}
 .pv-switch button:focus-visible{outline:2px solid #1E1C1A;outline-offset:2px}
 @media (max-width:640px){.pv-switch{bottom:72px;left:12px}}
 </style>
 <script>
-(()=>{const bs=document.querySelectorAll('.pv-switch button');
-const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',(document.documentElement.dataset.theme==='black'?'black':'white')===b.dataset.t));
-bs.forEach(b=>b.addEventListener('click',()=>{window.namuSetTheme&&window.namuSetTheme(b.dataset.t);sync()}));sync();})();
+(()=>{const bs=document.querySelectorAll('.pv-switch button'),r=document.documentElement;
+const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t?(r.dataset.theme==='black'?'black':'white')===b.dataset.t:(r.dataset.font||'now')===b.dataset.f));
+bs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t)window.namuSetTheme&&window.namuSetTheme(b.dataset.t);else window.namuSetFont&&window.namuSetFont(b.dataset.f);sync()}));sync();})();
 </script>`;
 /* ---------- GA4（測定IDがあるときだけ入れる） ---------- */
 // 計測するクリック：reserve_click（ホットペッパー予約）/ line_click（LINE）/ tel_click（電話）/ map_click（地図）

@@ -35,6 +35,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node qa/run.mjs
+        env:
+          QA_FONTS: ',mincho,thin'  # 書体の候補も含めて調べる（書体が決まったら外す）
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
