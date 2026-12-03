@@ -139,8 +139,8 @@ const ARTICLE_CSS = `
 .page-head{padding:150px 0 48px;background:var(--bg-2)}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;margin-bottom:28px}
 .crumbs a{text-decoration:underline;text-underline-offset:3px}
-.page-head h1{font-weight:400;font-size:clamp(22px,2.8vw,32px);line-height:1.75;letter-spacing:.1em;max-width:30em;text-wrap:balance}
-.page-head .meta{display:flex;gap:18px;margin-top:18px;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+.page-head h1{font-family:var(--head);font-weight:500;font-size:clamp(22px,2.8vw,32px);line-height:1.75;letter-spacing:.1em;max-width:30em;text-wrap:balance}
+.page-head .meta{display:flex;gap:18px;margin-top:18px;font-size:13px;letter-spacing:.2em;color:var(--ink-2);}
 .page-head .lead{margin-top:22px;max-width:44em;font-size:14px;color:var(--ink-2);line-height:2.1}
 .article-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:72px;padding:64px 0 120px}
 .cover{aspect-ratio:16/9;margin-bottom:48px}
@@ -162,7 +162,7 @@ const ARTICLE_CSS = `
 .prose th{font-weight:500;background:var(--bg-2)}
 .prose th:first-child,.prose td:first-child{width:8.5em;min-width:8.5em;word-break:keep-all}
 .toc{position:sticky;top:110px;align-self:start;font-size:12.5px;line-height:1.8}
-.toc p{font-family:var(--en);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.toc p{letter-spacing:.12em;color:var(--ink-3);margin-bottom:12px}
 .toc ol{list-style:none;border-left:1px solid var(--line)}
 .toc li a{display:block;padding:6px 0 6px 16px;color:var(--ink-2)}
 .toc li a:hover{color:var(--ink)}
@@ -311,7 +311,7 @@ ${html}
     <p class="disclaimer">※施術の感じ方・仕上がりには個人差があります。記事の内容は公開日時点の情報です。</p>
     </div>
   </article>
-  ${toc.length ? `<nav class="toc" aria-label="目次"><p>Contents</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
+  ${toc.length ? `<nav class="toc" aria-label="目次"><p>目次</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
 </div>`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: c.title, description: c.description, datePublished: c.date, dateModified: c.updated, image: `${SITE.url}/${c.image}`, mainEntityOfPage: url, inLanguage: 'ja', author: { ...ORG }, publisher: { ...ORG } },

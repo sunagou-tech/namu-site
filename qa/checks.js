@@ -55,6 +55,10 @@ window.namuChecks = function namuChecks() {
     if ((r.right > vw + 1 || r.left < -1) && !clippedByAncestor(el)) {
       add('画面の端で切れる', el, `左 ${Math.round(r.left)}px／右 ${Math.round(r.right)}px（画面 ${vw}px）`);
     }
+    // 縦書きの文字が、自分の箱や画面の高さからはみ出していないか
+    if (hasOwnText && /vertical/.test(cs.writingMode)) {
+      if (r.bottom > innerHeight + 1 && r.top < innerHeight && el.closest('#hero')) add('縦書きが画面の下で切れる', el, `下 ${Math.round(r.bottom)}px（画面の高さ ${innerHeight}px）`);
+    }
     // 自分の箱の中で文字が切れている（overflow で隠れている）
     if (hasOwnText && /(hidden|clip)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) {
       add('枠の中で文字が切れる', el, `中身 ${el.scrollWidth}px／枠 ${el.clientWidth}px`);

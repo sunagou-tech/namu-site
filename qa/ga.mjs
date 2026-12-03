@@ -48,7 +48,7 @@ const loaded = await page.evaluate(() => typeof gtag === 'function' && !!window.
 
 const clicks = [
   ['header .reserve', 'reserve_click', 'header'],
-  ['.reserve-line a[href*="hotpepper"]', 'reserve_click', 'reserve-line'],
+  ['#hero a[href*="hotpepper"]', 'reserve_click', 'hero'],
   ['#menu a[href*="hotpepper"]', 'reserve_click', 'menu'],
   ['#contact a[data-todo="LINE公式URL"]', 'line_click', 'contact'],
   ['#contact a[data-todo="電話番号"]', 'tel_click', 'contact'],

@@ -49,14 +49,17 @@ window.namuSetTheme=set;window.namuSetFont=setFont;})();
 
 <style>
 :root{
+  /* 色は店の素材から：白い壁／コンクリート／ウォルナットの床（ボタン）／ロゴの葉 */
   --bg:#FFFFFF;
-  --bg-2:#F6F4F1;
-  --bg-3:#ECE8E3;
-  --ink:#1E1C1A;
-  --ink-2:#5F5A55;
-  --ink-3:#9A938C;
-  --line:#E3DED8;
-  --leaf:#7A8B63;
+  --bg-2:#EDECE9;
+  --bg-3:#DEDCD8;
+  --ink:#2F2F2F;
+  --ink-2:#5C5C5A;
+  --ink-3:#8A8986;
+  --line:#D9D7D3;
+  --wood:#4F3B2D;
+  --wood-hover:#3E2E23;
+  --leaf:#6F8259;
   --line-green:#06C755;
   --en:"Cormorant Garamond", serif;
   --ja:"Zen Kaku Gothic New", system-ui, sans-serif;
@@ -65,31 +68,29 @@ window.namuSetTheme=set;window.namuSetFont=setFont;})();
 }
 /* ---------- 黒基調（index.html?theme=black で表示） ---------- */
 html[data-theme="black"]{
-  --bg:#0F0E0D;
-  --bg-2:#181715;
-  --bg-3:#23211E;
-  --ink:#ECE7E1;
-  --ink-2:#ABA39A;
-  --ink-3:#756E67;
-  --line:#2C2926;
-  --leaf:#C8B79B;
+  --bg:#000000;
+  --bg-2:#161616;
+  --bg-3:#242424;
+  --ink:#EDEDEB;
+  --ink-2:#AAA9A6;
+  --ink-3:#7A7976;
+  --line:#2C2C2C;
+  --wood:#8A6A52;
+  --wood-hover:#9C7A60;
+  --leaf:#A3B58A;
   color-scheme:dark;
 }
 html[data-theme="black"] .logo b i::after{background:#8FA175}
-html[data-theme="black"] .btn-ink{background:var(--ink);color:var(--bg)}
-html[data-theme="black"] .btn-ink:hover{background:#fff}
 html[data-theme="black"] .btn-line:hover{color:var(--bg)}
-html[data-theme="black"] .header.scrolled{background:rgba(15,14,13,.97)}
+html[data-theme="black"] .header.scrolled{background:rgba(0,0,0,.94)}
 html[data-theme="black"] .concept-photos .b{border-color:var(--bg)}
 html[data-theme="black"] .concept .kr{color:var(--bg-2)}
 html[data-theme="black"] .photo img{filter:brightness(.9) contrast(1.04)}
 html[data-theme="black"] .contact .photo::after{background:rgba(10,9,8,.68)}
-html[data-theme="black"] .contact .btn-w{background:var(--ink);color:var(--bg)}
-html[data-theme="black"] .sticky-cta .r{background:var(--ink);color:var(--bg)}
+
+html[data-theme="black"] .sticky-cta .r{background:var(--wood);color:#fff}
 html[data-theme="black"] .sticky-cta .l{background:var(--bg-2);color:var(--ink);border-color:var(--line)}
 html[data-theme="black"] .map{filter:grayscale(1) invert(.9) contrast(.9)}
-html[data-theme="black"] .eyebrow,html[data-theme="black"] .price-list .tag{color:var(--leaf)}
-html[data-theme="black"] .eyebrow::before{background:var(--leaf)}
 
 /* ---------- 書体の候補（?font=mincho / ?font=thin。決まったら1つに絞る） ---------- */
 html[data-font="mincho"]{--head:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Marcellus","Cormorant Garamond",serif}
@@ -119,6 +120,7 @@ h1,h2,h3{font-family:var(--head)}
 /* ---------- 見出し ---------- */
 .eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
 .eyebrow::before{content:"";width:32px;height:1px;background:var(--ink-2)}
+.sec-title{font-family:var(--head);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.6;letter-spacing:.12em}
 .h-en{font-family:var(--en);font-weight:300;font-size:clamp(40px,5.2vw,72px);line-height:1.05;letter-spacing:.02em}
 .h-ja{font-family:var(--ja);font-weight:400;font-size:13px;letter-spacing:.3em;color:var(--ink-2);margin-top:10px}
 .head{margin-bottom:64px}
@@ -132,12 +134,12 @@ section{padding:140px 0}
 
 /* ---------- ボタン ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 32px;font-size:13px;letter-spacing:.18em;transition:background .25s,color .25s,opacity .25s;text-align:center}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:#3a3633}
+.btn-ink{background:var(--wood);color:#fff}
+.btn-ink:hover{background:var(--wood-hover)}
 .btn-line{border:1px solid var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff}
 .btn .arr{font-family:var(--en);font-size:16px;letter-spacing:0}
-.textlink{display:inline-flex;align-items:center;gap:12px;font-family:var(--en);font-size:14px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.textlink{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:4px}
 
 /* ---------- ロゴ ---------- */
 .logo{display:inline-flex;flex-direction:column;line-height:1;font-family:var(--en)}
@@ -150,39 +152,29 @@ section{padding:140px 0}
 .header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .header.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-color:var(--line)}
 .header .bar{display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 40px}
-.nav{display:flex;gap:36px;font-family:var(--en);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.nav{display:flex;gap:30px;font-size:13px;letter-spacing:.1em}
 .nav a{opacity:.8;transition:opacity .2s}
 .nav a:hover{opacity:1}
 .header .reserve{height:44px;min-height:0;padding:0 26px;font-size:12px}
 
 /* ---------- ファーストビュー ---------- */
-.hero{position:relative;min-height:100svh;padding:84px 0 0;display:grid;grid-template-columns:44% 56%;background:var(--bg-2)}
-.hero-text{display:flex;flex-direction:column;justify-content:center;padding:56px 110px 64px max(40px,calc((100vw - 1200px)/2))}
-.hero-kicker{display:inline-block;align-self:flex-start;font-size:12.5px;letter-spacing:.16em;padding:6px 14px;border:1px solid var(--ink-3);color:var(--ink-2)}
-/* 見出しは2行で固定。文字の大きさを列の幅に合わせる（13文字＋字間） */
-.hero h1{font-family:var(--head);font-weight:500;font-size:min(38px,calc((44vw - 150px) / 13.8));line-height:1.7;letter-spacing:.04em;margin:26px 0 18px}
-.hero .lead{max-width:28em;font-size:14px;line-height:2.1}
-.hero-points{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:520px}
-.hero-points li{padding:16px 12px;font-size:12px;line-height:1.6;color:var(--ink-2);text-wrap:wrap}
-.hero-points li + li{border-left:1px solid var(--line)}
-.hero-points b{display:block;font-family:var(--en);font-weight:400;font-size:28px;line-height:1.1;color:var(--ink);letter-spacing:.02em}
-.hero-points small{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px}
+/* ファーストビュー：左に縦書きの見出し（明朝）、右に施術写真。目立たせるのは見出しの組みだけ */
+.hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);min-height:min(100svh,880px);padding-top:84px;background:var(--bg-2)}
+.hero-text{display:flex;gap:clamp(28px,4vw,64px);align-items:flex-end;padding:56px clamp(24px,4vw,64px) 64px max(32px,calc((100vw - 1200px)/2))}
+/* 縦書きの見出し：13文字＋字間＋ずらし1字分が、画面の高さに収まる大きさにする */
+.hero-title{writing-mode:vertical-rl;font-family:var(--head);font-weight:600;font-size:min(44px,3.4vw,calc((min(100svh,880px) - 260px) / 16));line-height:1.55;letter-spacing:.14em;align-self:center;text-wrap:nowrap;word-break:keep-all}
+.hero-title span{display:block;white-space:nowrap}
+.hero-title span + span{margin-right:.35em;padding-top:1em}
+.hero-body{max-width:20em;min-width:0}
+.hero-name{font-size:12.5px;line-height:1.9;color:var(--ink-2);letter-spacing:.08em}
+.hero-name b{display:block;margin-top:6px;font-family:var(--en);font-weight:400;font-size:26px;letter-spacing:.14em;color:var(--ink)}
+.hero-facts{margin-top:20px;font-size:13.5px;line-height:2.1;color:var(--ink-2)}
 .hero-cta{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.hero-cta .btn{min-width:280px}
+.hero-cta .btn{min-width:240px}
 .hero-offer{font-size:12.5px;color:var(--ink-2)}
-.hero-offer b{font-weight:500;color:var(--ink)}
-.hero-offer a{margin-left:8px;text-decoration:underline;text-underline-offset:3px}
-.hero-visual{position:relative}
-.hero-visual .main{position:absolute;inset:0 0 0 0}
-.hero-visual .sub{position:absolute;left:-70px;bottom:48px;width:min(200px,17vw);aspect-ratio:3/4;border:8px solid var(--bg-2)}
-.hero-side{position:absolute;right:22px;bottom:40px;writing-mode:vertical-rl;font-family:var(--en);font-size:11px;letter-spacing:.4em;color:#fff;text-transform:uppercase;z-index:2;text-shadow:0 0 12px rgba(0,0,0,.25)}
-
-/* 予約ライン */
-.reserve-line{border-bottom:1px solid var(--line)}
-.reserve-line .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
-.reserve-line .info{display:flex;gap:40px;font-size:12.5px;color:var(--ink-2)}
-.reserve-line .info b{display:block;font-family:var(--en);font-weight:400;font-size:12px;letter-spacing:.3em;color:var(--ink);text-transform:uppercase}
-.reserve-line .acts{display:flex;gap:10px}
+.hero-offer a{margin-left:6px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.hero-visual{position:relative;min-height:420px}
+.hero-visual .main{position:absolute;inset:0}
 
 /* ---------- コンセプト ---------- */
 .concept{position:relative;overflow:hidden}
@@ -215,10 +207,10 @@ section{padding:140px 0}
 .care{display:grid;grid-template-columns:320px 1fr;gap:72px}
 .care-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .care-tab{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.16em;color:var(--ink-3);transition:color .2s}
-.care-tab small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:2px}
-.care-tab::after{content:"→";font-family:var(--en);opacity:0;transition:opacity .2s}
+
+
 .care-tab[aria-selected="true"]{color:var(--ink)}
-.care-tab[aria-selected="true"]::after{opacity:1}
+.care-tab[aria-selected="true"]{box-shadow:inset 2px 0 0 var(--wood);padding-left:16px}
 .care-tab:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .care-panel{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .care-panel[hidden]{display:none}
@@ -236,7 +228,7 @@ section{padding:140px 0}
 .price-group h3 small{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase}
 .price-list{list-style:none}
 .price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:end;padding:24px 0;border-bottom:1px solid var(--line)}
-.price-list .tag{grid-column:1/-1;font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--leaf);text-transform:uppercase}
+.price-list .tag{grid-column:1/-1;font-size:11.5px;letter-spacing:.1em;color:var(--leaf)}
 .price-list .name{font-size:15px;letter-spacing:.08em;line-height:1.8}
 .price-list .name small{display:block;font-size:12px;color:var(--ink-3)}
 .price{text-align:right;font-family:var(--en);font-weight:300;font-size:30px;line-height:1.1;white-space:nowrap;letter-spacing:.01em}
@@ -246,7 +238,7 @@ section{padding:140px 0}
 .signature{display:grid;grid-template-columns:1fr 1fr;margin-bottom:88px;background:var(--bg-2)}
 .signature .photo{min-height:420px}
 .signature .body{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
-.signature .tag{font-family:var(--en);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--leaf)}
+.signature .tag{font-size:12px;letter-spacing:.1em;color:var(--leaf)}
 .signature h3{font-weight:400;font-size:20px;line-height:1.8;letter-spacing:.12em;margin:14px 0 6px}
 .signature .big{font-family:var(--en);font-weight:300;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:0;margin:18px 0 8px}
 .signature .big small{font-size:.32em;margin-right:6px}
@@ -264,7 +256,7 @@ section{padding:140px 0}
 .room .r3{grid-column:5/8}
 .room .r4{grid-column:8/13}
 .room .photo{aspect-ratio:4/3}
-.room figcaption{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--en);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.room figcaption{margin-top:10px;font-size:12.5px;letter-spacing:.08em;color:var(--ink-2)}
 .room figcaption small{font-family:var(--ja);font-size:11.5px;letter-spacing:.12em;color:var(--ink-2);text-transform:none}
 
 /* ---------- 声 ---------- */
@@ -311,7 +303,7 @@ section{padding:140px 0}
 .col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .col-card{display:flex;flex-direction:column;gap:14px;min-width:0}
 .col-card .photo{aspect-ratio:4/3}
-.col-card .meta{display:flex;gap:14px;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
+.col-card .meta{display:flex;gap:14px;font-size:12px;letter-spacing:.2em;color:var(--ink-3);}
 .col-card h3{font-weight:400;font-size:16px;line-height:1.8;letter-spacing:.08em}
 .col-card p{font-size:12.5px;color:var(--ink-2);line-height:1.9}
 .col-card:hover h3{text-decoration:underline;text-underline-offset:4px}
@@ -320,22 +312,22 @@ section{padding:140px 0}
 
 /* ---------- お知らせ ---------- */
 .news{list-style:none;border-top:1px solid var(--line)}
-.news a{display:grid;grid-template-columns:130px 120px 1fr 20px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.news a{display:grid;grid-template-columns:130px 120px 1fr;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .news time{font-family:var(--en);font-size:16px;letter-spacing:.1em}
-.news .cat{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
-.news a::after{content:"→";font-family:var(--en);color:var(--ink-3)}
+.news .cat{font-size:12px;letter-spacing:.08em;color:var(--ink-3)}
+
 
 /* ---------- 予約 ---------- */
 .contact{position:relative;padding:160px 0;color:#fff;text-align:center;overflow:hidden}
 .contact .photo{position:absolute;inset:0}
-.contact .photo::after{content:"";position:absolute;inset:0;background:rgba(30,28,26,.55)}
+.contact .photo::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .contact .wrap{position:relative}
 .contact .eyebrow{justify-content:center;color:rgba(255,255,255,.8)}
 .contact .eyebrow::before{display:none}
-.contact h2{font-family:var(--en);font-weight:300;font-size:clamp(44px,6vw,80px);line-height:1.05;margin:12px 0 18px}
+.contact h2{font-family:var(--head);font-weight:500;font-size:clamp(24px,2.8vw,34px);line-height:1.6;letter-spacing:.12em;margin:0 0 18px}
 .contact p{font-size:13.5px;color:rgba(255,255,255,.85)}
 .contact .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:44px}
-.contact .btn-w{background:#fff;color:var(--ink);min-width:260px}
+.contact .btn-w{background:var(--wood);color:#fff;min-width:260px}
 .contact .btn-o{border:1px solid rgba(255,255,255,.8);color:#fff;min-width:200px}
 .contact .btn-o:hover{background:#fff;color:var(--ink)}
 
@@ -350,16 +342,14 @@ section{padding:140px 0}
 /* ---------- フッター ---------- */
 footer{background:var(--bg-2);padding:96px 0 120px}
 footer .top{display:flex;justify-content:space-between;align-items:start;gap:40px;flex-wrap:wrap}
-.foot-nav{display:grid;grid-template-columns:repeat(2,auto);gap:10px 56px;font-family:var(--en);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.foot-nav{display:grid;grid-template-columns:repeat(2,auto);gap:10px 48px;font-size:13px;letter-spacing:.08em}
 footer .bottom{display:flex;justify-content:space-between;margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--ink-3)}
 
 /* ---------- スマホ固定予約バー ---------- */
 .sticky-cta{display:none}
 
 /* ---------- 表示アニメーション ---------- */
-.js-reveal .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
-.js-reveal .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---------- レスポンシブ ---------- */
 @media (max-width:1100px){
@@ -367,18 +357,16 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
 }
 @media (max-width:900px){
-  section{padding:104px 0}
-  .header .bar{padding:0 20px;height:68px}
   .hero{grid-template-columns:minmax(0,1fr);padding-top:68px;min-height:auto}
-  .hero-visual{order:-1;height:44svh;min-height:280px}
-  .hero-visual .sub{display:none}
-  .hero-text{padding:40px 24px 56px}
-  .hero h1{font-size:min(34px,calc((100vw - 48px) / 13.8))}
+  .hero-visual{order:-1;height:48svh;min-height:300px}
+  .hero-text{flex-direction:column;align-items:stretch;gap:20px;padding:36px 24px 48px}
+  .hero-title{writing-mode:horizontal-tb;max-height:none;font-size:min(30px,calc((100vw - 48px) / 14));line-height:1.6;letter-spacing:.06em}
+  .hero-title span + span{margin-right:0;padding-top:0}
+  .hero-body{max-width:none}
   .hero-cta{align-items:stretch}
   .hero-cta .btn{min-width:0;width:100%}
-  .reserve-line .wrap{flex-direction:column;align-items:stretch}
-  .reserve-line .info{flex-direction:column;gap:12px}
-  .reserve-line .acts .btn{flex:1}
+  section{padding:104px 0}
+  .header .bar{padding:0 20px;height:68px}
   .concept-grid,.worries,.care,.staff,.faq-grid,.access{grid-template-columns:1fr;gap:48px}
   .concept-photos{height:480px}
   .features{grid-template-columns:1fr;gap:64px}
@@ -413,14 +401,10 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   .btn{width:100%}
   .header .reserve{width:auto}
   .logo small{white-space:nowrap;font-size:6.5px;letter-spacing:.3em}
-  .hero-side{display:none}
-  .hero-text .eyebrow{font-size:11px;letter-spacing:.24em}
-  .hero-text .eyebrow::before{display:none}
-  .reserve-line .acts{flex-direction:column}
   .sticky-cta{display:grid;grid-template-columns:2fr 1fr;position:fixed;inset:auto 0 0;z-index:60;transform:translateY(100%);transition:transform .3s}
   .sticky-cta.show{transform:none}
   .sticky-cta a{height:58px;display:grid;place-items:center;font-size:13px;letter-spacing:.16em}
-  .sticky-cta .r{background:var(--ink);color:#fff}
+  .sticky-cta .r{background:var(--wood);color:#fff}
   .sticky-cta .l{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
   footer{padding-bottom:140px}
 }
@@ -433,13 +417,12 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   <div class="bar">
     <a href="#top" class="logo" aria-label="NAMU トップへ"><b>N∧M<i>U</i></b><small>PROFESSIONAL BEAUTY SALON</small></a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="#concept">Concept</a>
-      <a href="#care">Care</a>
-      <a href="#menu">Menu</a>
-      <a href="#room">Salon</a>
-      <a href="#guide">Guide</a>
-      <a href="#column">Column</a>
-      <a href="#access">Access</a>
+      <a href="#concept">NAMUについて</a>
+      <a href="#menu">メニュー・料金</a>
+      <a href="#room">店内</a>
+      <a href="#guide">初めての方へ</a>
+      <a href="#column">コラム</a>
+      <a href="#access">アクセス</a>
     </nav>
     <a class="btn btn-ink reserve" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">ご予約</a>
   </div>
@@ -447,52 +430,32 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 
 <main>
 <!-- ============ ファーストビュー ============ -->
-<section class="hero" style="padding-bottom:0">
+<section class="hero" id="hero">
   <div class="hero-text">
-    <p class="hero-kicker">三軒茶屋の韓国式 小顔・リフトアップ専門サロン</p>
-    <h1><span class="nobr">韓国式リフティングで、</span><br><span class="nobr">すっきりフェイスラインへ。</span></h1>
-    <p class="lead">頬のたるみ、輪郭のもたつきに。本場・韓国で培った技術で、骨格や肌の状態に合わせて整えます。</p>
-    <ul class="hero-points">
-      <li><b>4.95</b>口コミ87件<small>ホットペッパー 12/3時点</small></li>
-      <li><b>個室</b>完全予約制<small>当日のご予約もOK</small></li>
-      <li><b>10分</b>三軒茶屋駅から<small>南口B 徒歩約10分</small></li>
-    </ul>
-    <div class="hero-cta">
-      <a class="btn btn-ink" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">空席確認・予約する<span class="arr">→</span></a>
-      <p class="hero-offer">初めての方は <b>期間限定価格 ¥21,000〜</b> <a href="#menu">メニューを見る</a></p>
+    <h1 class="hero-title"><span>韓国式リフティングで、</span><span>すっきりフェイスラインへ。</span></h1>
+    <div class="hero-body">
+      <p class="hero-name">三軒茶屋の韓国式 小顔・リフトアップ専門サロン<br><b>N∧MU（ナム）</b></p>
+      <p class="hero-facts">ホットペッパーの口コミは4.95（87件・12月3日時点）。三軒茶屋駅から歩いて約10分、ベッド2台の完全予約制の個室です。当日のご予約もできます。</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">空席を確認する</a>
+        <p class="hero-offer">初めての方は期間限定で ¥21,000から。<a href="#menu">メニューと料金</a></p>
+      </div>
     </div>
   </div>
   <div class="hero-visual">
     <div class="photo main"><img src="assets/photos/treatment.webp" alt="韓国式リフティングの施術中の様子" style="object-position:55% 40%"></div>
-    <div class="photo sub"><img src="assets/photos/reception.webp" alt="明るい受付" style="object-position:28% center"></div>
-    <p class="hero-side">Face &amp; Body Care</p>
   </div>
 </section>
-
-<div class="reserve-line" id="reserve-line">
-  <div class="wrap">
-    <div class="info">
-      <div><b>Open</b>10:00〜19:00／不定休</div>
-      <div><b>Reservation</b>完全予約制・当日受付OK</div>
-      <div><b>Access</b>三軒茶屋駅 南口B 徒歩約10分</div>
-    </div>
-    <div class="acts">
-      <a class="btn btn-ink" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">Web予約（24時間）<span class="arr">→</span></a>
-      <a class="btn btn-line" href="#contact">LINEで相談</a>
-    </div>
-  </div>
-</div>
 
 <!-- ============ コンセプト ============ -->
 <section class="concept" id="concept">
   <span class="kr" aria-hidden="true">나무</span>
   <div class="wrap concept-grid">
-    <div class="concept-photos reveal">
+    <div class="concept-photos">
       <div class="photo a"><img src="assets/photos/stairs.webp" alt="サロンへ続く階段"></div>
       <div class="photo b"><img src="assets/photos/corridor.webp" alt="光の入る店内"></div>
     </div>
-    <div class="concept-text reveal">
-      <p class="eyebrow">Concept</p>
+    <div class="concept-text">
       <h2>人も一人ひとりが、<br>一本の木のように。</h2>
       <p>木が根を張り、丁寧に育つことで、その木にしかない花や実をつけるように、人の美しさも育てていくものだと考えています。</p>
       <p>本場・韓国で培ったリフティング技術で、たるみ・フェイスラインに特化。骨格に合わせ、一時的な変化ではなく、その人本来の自然で健康的な美しさを引き出し、育てていきます。</p>
@@ -504,23 +467,20 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ 特長 ============ -->
 <section class="bg2">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Our Promise</p><h2 class="h-en">Three reasons</h2><p class="h-ja">NAMUが選ばれる理由</p></div>
+    <div class="head"><h2 class="sec-title">NAMUが選ばれる理由</h2></div>
     <div class="features">
-      <article class="feature reveal">
+      <article class="feature">
         <div class="photo"><img src="assets/photos/treatment.webp" alt="リフティングの施術" style="object-position:62% 45%"></div>
-        <p class="no">01</p>
         <h3>韓国式リフティングに特化</h3>
         <p>本場・韓国で培ったチタニウムリフティングと超音波ソニックリフトで、たるみ・フェイスラインに絞ったケアを行います。</p>
       </article>
-      <article class="feature reveal">
+      <article class="feature">
         <div class="photo"><img src="assets/photos/reception.webp" alt="カウンセリング" style="object-position:24% center"></div>
-        <p class="no">02</p>
         <h3>骨格に合わせたオーダーメイド</h3>
         <p>顔立ち・骨格・肌の状態を見ながら施術を組み立て、その人本来の自然で健康的な美しさへ導きます。</p>
       </article>
-      <article class="feature reveal">
+      <article class="feature">
         <div class="photo"><img src="assets/photos/bed.webp" alt="完全個室の施術ベッド" style="object-position:85% 20%"></div>
-        <p class="no">03</p>
         <h3>完全予約制のプライベート空間</h3>
         <p>ベッド2台の小さなサロン。個室・女性スタッフ・お子さま同伴可。1名での貸切にも対応しています。</p>
       </article>
@@ -531,8 +491,8 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ お悩み ============ -->
 <section>
   <div class="wrap worries">
-    <div class="head reveal" style="margin:0"><p class="eyebrow">Worries</p><h2 class="h-en">Any of these?</h2><p class="h-ja">こんなお悩みありませんか</p></div>
-    <div class="reveal">
+    <div class="head" style="margin:0"><h2 class="sec-title">こんなお悩みありませんか</h2></div>
+    <div>
       <ul class="checks">
         <li>フェイスラインがもたついて、写真に写る顔が気になる</li>
         <li>年齢とともに、頬や口元のたるみが気になってきた</li>
@@ -548,12 +508,12 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ 悩みから選ぶ ============ -->
 <section class="bg2" id="care">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Find your care</p><h2 class="h-en">Care by concern</h2><p class="h-ja">お悩みから選ぶ</p></div>
+    <div class="head"><h2 class="sec-title">お悩みから選ぶ</h2></div>
     <div class="care">
       <div class="care-tabs" role="tablist" aria-label="お悩み">
-        <button class="care-tab" role="tab" aria-selected="true" aria-controls="p-face" id="t-face"><span><small>Face line</small>小顔になりたい</span></button>
-        <button class="care-tab" role="tab" aria-selected="false" aria-controls="p-skin" id="t-skin"><span><small>Skin</small>お肌をきれいにしたい</span></button>
-        <button class="care-tab" role="tab" aria-selected="false" aria-controls="p-body" id="t-body"><span><small>Body</small>ボディラインを整えたい</span></button>
+        <button class="care-tab" role="tab" aria-selected="true" aria-controls="p-face" id="t-face"><span>小顔になりたい</span></button>
+        <button class="care-tab" role="tab" aria-selected="false" aria-controls="p-skin" id="t-skin"><span>お肌をきれいにしたい</span></button>
+        <button class="care-tab" role="tab" aria-selected="false" aria-controls="p-body" id="t-body"><span>ボディラインを整えたい</span></button>
       </div>
       <div>
         <div class="care-panel" role="tabpanel" id="p-face" aria-labelledby="t-face">
@@ -590,11 +550,11 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ メニュー・料金 ============ -->
 <section id="menu">
   <div class="wrap price-wrap">
-    <div class="head center"><p class="eyebrow">Menu &amp; Price</p><h2 class="h-en">Menu</h2><p class="h-ja">メニュー・料金</p></div>
-    <article class="signature reveal">
+    <div class="head center"><h2 class="sec-title">メニュー・料金</h2></div>
+    <article class="signature">
       <div class="photo"><img src="assets/photos/treatment.webp" alt="チタニウムリフティングの施術" style="object-position:62% 45%"></div>
       <div class="body">
-        <p class="tag">Signature · No.1</p>
+        <p class="tag">いちばん人気のメニュー</p>
         <h3>韓国チタニウムリフティング<br><span class="nobr">＋超音波</span>ソニックリフト</h3>
         <p style="font-size:13px;color:var(--ink-2)">NAMUでいちばん選ばれている、たるみ・フェイスラインのためのメニュー。</p>
         <p class="big"><small>¥</small>28,000</p>
@@ -604,40 +564,40 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
         </dl>
       </div>
     </article>
-    <div class="price-group reveal">
-      <h3>初めての方<small>First visit</small></h3>
+    <div class="price-group">
+      <h3>初めての方</h3>
       <ul class="price-list">
-        <li><span class="tag">Limited</span><span class="name">韓国チタニウムリフティング＋ダブルソニック</span><span class="price"><s>¥35,000</s>¥30,000</span></li>
-        <li><span class="tag">Limited</span><span class="name">韓国チタニウムリフティング＋ソニックリフト</span><span class="price"><s>¥28,000</s>¥25,000</span></li>
-        <li><span class="tag">Limited</span><span class="name">ダブルソニックリフト＋LDM水玉リフティング</span><span class="price"><s>¥26,000</s>¥21,000</span></li>
-        <li><span class="tag">Face + Body</span><span class="name">Face＋Body セット<small>韓国チタニウムリフティング＋超音波ソニックリフト</small></span><span class="price">¥50,000</span></li>
+        <li><span class="tag">期間限定</span><span class="name">韓国チタニウムリフティング＋ダブルソニック</span><span class="price"><s>¥35,000</s>¥30,000</span></li>
+        <li><span class="tag">期間限定</span><span class="name">韓国チタニウムリフティング＋ソニックリフト</span><span class="price"><s>¥28,000</s>¥25,000</span></li>
+        <li><span class="tag">期間限定</span><span class="name">ダブルソニックリフト＋LDM水玉リフティング</span><span class="price"><s>¥26,000</s>¥21,000</span></li>
+        <li><span class="tag">顔と体のセット</span><span class="name">Face＋Body セット<small>韓国チタニウムリフティング＋超音波ソニックリフト</small></span><span class="price">¥50,000</span></li>
       </ul>
     </div>
-    <div class="price-group reveal">
-      <h3>どなたでも<small>All guests</small></h3>
+    <div class="price-group">
+      <h3>どなたでも</h3>
       <ul class="price-list">
-        <li><span class="tag">No.1</span><span class="name">韓国チタニウムリフティング＋超音波ソニックリフト</span><span class="price">¥28,000</span></li>
-        <li><span class="tag">Facial</span><span class="name">ダブル超音波ソニックリフト＋LDM水玉リフティング</span><span class="price">¥26,000</span></li>
-        <li><span class="tag">Facial</span><span class="name">超音波ソニックリフト＋LDM水玉リフティング</span><span class="price">¥18,000</span></li>
+        <li><span class="tag">人気No.1</span><span class="name">韓国チタニウムリフティング＋超音波ソニックリフト</span><span class="price">¥28,000</span></li>
+        <li><span class="tag">フェイシャル</span><span class="name">ダブル超音波ソニックリフト＋LDM水玉リフティング</span><span class="price">¥26,000</span></li>
+        <li><span class="tag">フェイシャル</span><span class="name">超音波ソニックリフト＋LDM水玉リフティング</span><span class="price">¥18,000</span></li>
       </ul>
     </div>
     <p class="note" style="margin-top:28px">※表示価格は税込です（要確認）。※各メニューの所要時間は追記予定です。※期間限定価格・掲載内容は2026年12月3日時点のHOT PEPPER Beauty掲載情報に基づきます。※回数券・ブライダルメニューもございます。</p>
-    <p style="margin-top:48px;text-align:center"><a class="btn btn-ink" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">空席確認・ご予約<span class="arr">→</span></a></p>
+    <p style="margin-top:48px;text-align:center"><a class="btn btn-ink" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">空席確認・ご予約</a></p>
   </div>
 </section>
 
 <!-- ============ 店内 ============ -->
 <section class="bg2" id="room">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Room tour</p><h2 class="h-en">The salon</h2><p class="h-ja">店内のご紹介</p></div>
+    <div class="head"><h2 class="sec-title">店内のご紹介</h2></div>
     <div class="room">
-      <div class="video reveal">
+      <div class="video">
         <video src="assets/roomtour.mp4" poster="assets/photos/roomtour-poster.webp" controls muted playsinline preload="none" aria-label="NAMU ルームツアー動画"></video>
       </div>
-      <figure class="r1 reveal"><div class="photo"><img src="assets/photos/reception.webp" alt="受付" style="object-position:30% center"></div><figcaption>Reception<small>受付・カウンセリング</small></figcaption></figure>
-      <figure class="r2 reveal"><div class="photo"><img src="assets/photos/bed.webp" alt="施術ベッド" style="object-position:80% 20%"></div><figcaption>Private room<small>完全個室</small></figcaption></figure>
-      <figure class="r3 reveal"><div class="photo"><img src="assets/photos/wash.webp" alt="パウダールーム" style="object-position:center 60%"></div><figcaption>Powder room<small>お支度スペース</small></figcaption></figure>
-      <figure class="r4 reveal"><div class="photo"><img src="assets/photos/products.webp" alt="スキンケア" style="object-position:40% center"></div><figcaption>Skin care<small>ホームケアのご相談も</small></figcaption></figure>
+      <figure class="r1"><div class="photo"><img src="assets/photos/reception.webp" alt="受付" style="object-position:30% center"></div><figcaption>受付・カウンセリング</figcaption></figure>
+      <figure class="r2"><div class="photo"><img src="assets/photos/bed.webp" alt="施術ベッド" style="object-position:80% 20%"></div><figcaption>完全個室</figcaption></figure>
+      <figure class="r3"><div class="photo"><img src="assets/photos/wash.webp" alt="パウダールーム" style="object-position:center 60%"></div><figcaption>お支度スペース</figcaption></figure>
+      <figure class="r4"><div class="photo"><img src="assets/photos/products.webp" alt="スキンケア" style="object-position:40% center"></div><figcaption>ホームケアのご相談も</figcaption></figure>
     </div>
   </div>
 </section>
@@ -646,24 +606,24 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <section id="voice">
   <div class="wrap">
     <div class="voice-top">
-      <div class="head" style="margin:0"><p class="eyebrow">Voice</p><h2 class="h-en">Guest reviews</h2><p class="h-ja">お客様の声</p></div>
+      <div class="head" style="margin:0"><h2 class="sec-title">お客様の声</h2></div>
       <div class="voice-score">
         <div><strong>4.95</strong>総合評価</div>
         <div><strong>87</strong>口コミ件数</div>
       </div>
     </div>
     <div class="voices">
-      <article class="voice reveal">
+      <article class="voice">
         <span class="stars">★★★★★</span>
         <p>顔のバランスが本当によくなりました！行くだけで幸せになれるサロンです！</p>
         <div class="who">20代後半・女性／超音波ソニックリフト＋LDM水玉リフティング</div>
       </article>
-      <article class="voice todo reveal">
+      <article class="voice todo">
         <span class="stars">★★★★★</span>
         <p>（口コミ2を掲載予定：小顔・フェイスラインのご感想）</p>
         <div class="who">年代・性別／ご利用メニュー</div>
       </article>
-      <article class="voice todo reveal">
+      <article class="voice todo">
         <span class="stars">★★★★★</span>
         <p>（口コミ3を掲載予定：ボディ・ブライダルのご感想）</p>
         <div class="who">年代・性別／ご利用メニュー</div>
@@ -676,9 +636,8 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ スタッフ ============ -->
 <section class="bg2" id="staff">
   <div class="wrap staff">
-    <div class="photo reveal"><img src="assets/photos/reception.webp" alt="受付に立つスタッフ" style="object-position:22% center"></div>
-    <div class="reveal">
-      <p class="eyebrow">Staff</p>
+    <div class="photo"><img src="assets/photos/reception.webp" alt="受付に立つスタッフ" style="object-position:22% center"></div>
+    <div>
       <p class="role">オーナー／韓国式リフティング施術者</p>
       <h3>Soyeong / Emi<small>ソヨン ／ エミ</small></h3>
       <p>本場・韓国で培ったリフティング技術で、たるみ・フェイスラインに特化した施術を行っています。骨格に合わせ、一時的な変化ではなく、その人本来の自然で健康的な美しさを引き出し、一緒に育てていきます。</p>
@@ -689,13 +648,13 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ 初めての方へ ============ -->
 <section id="guide">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">First visit guide</p><h2 class="h-en">Your first visit</h2><p class="h-ja">初めての方へ・ご来店の流れ</p></div>
+    <div class="head"><h2 class="sec-title">初めての方へ・ご来店の流れ</h2></div>
     <ol class="steps">
-      <li class="step reveal"><div class="photo"><img src="assets/photos/reception.webp" alt="" style="object-position:30% center"></div><p class="no">01</p><h3>ご予約</h3><p>HOT PEPPER Beautyから24時間ご予約いただけます。当日のご予約も承ります。ご質問はLINEでもどうぞ。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/stairs.webp" alt=""></div><p class="no">02</p><h3>ご来店</h3><p>建物入口のオートロックで「202」を押し、解錠後に202号室へお越しください。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/corridor.webp" alt="" style="object-position:60% center"></div><p class="no">03</p><h3>カウンセリング</h3><p>お悩みやなりたいイメージを伺い、骨格や肌の状態を見ながら施術内容をご提案します。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/treatment.webp" alt="" style="object-position:62% 45%"></div><p class="no">04</p><h3>施術</h3><p>個室のプライベート空間で、リラックスして<span class="nobr">お過ごしください。</span></p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/wash.webp" alt="" style="object-position:center 60%"></div><p class="no">05</p><h3>アフターケア</h3><p>仕上がりを一緒に確認し、ホームケアや次回のご来店ペースをご案内します。</p></li>
+      <li class="step"><div class="photo"><img src="assets/photos/reception.webp" alt="" style="object-position:30% center"></div><p class="no">01</p><h3>ご予約</h3><p>HOT PEPPER Beautyから24時間ご予約いただけます。当日のご予約も承ります。ご質問はLINEでもどうぞ。</p></li>
+      <li class="step"><div class="photo"><img src="assets/photos/stairs.webp" alt=""></div><p class="no">02</p><h3>ご来店</h3><p>建物入口のオートロックで「202」を押し、解錠後に202号室へお越しください。</p></li>
+      <li class="step"><div class="photo"><img src="assets/photos/corridor.webp" alt="" style="object-position:60% center"></div><p class="no">03</p><h3>カウンセリング</h3><p>お悩みやなりたいイメージを伺い、骨格や肌の状態を見ながら施術内容をご提案します。</p></li>
+      <li class="step"><div class="photo"><img src="assets/photos/treatment.webp" alt="" style="object-position:62% 45%"></div><p class="no">04</p><h3>施術</h3><p>個室のプライベート空間で、リラックスして<span class="nobr">お過ごしください。</span></p></li>
+      <li class="step"><div class="photo"><img src="assets/photos/wash.webp" alt="" style="object-position:center 60%"></div><p class="no">05</p><h3>アフターケア</h3><p>仕上がりを一緒に確認し、ホームケアや次回のご来店ペースをご案内します。</p></li>
     </ol>
   </div>
 </section>
@@ -703,7 +662,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ FAQ ============ -->
 <section class="bg2" id="faq">
   <div class="wrap faq-grid">
-    <div class="head"><p class="eyebrow">FAQ</p><h2 class="h-en">Questions</h2><p class="h-ja">よくあるご質問</p></div>
+    <div class="head"><h2 class="sec-title">よくあるご質問</h2></div>
     <div class="faq">
       <details open><summary><span class="q">Q</span>どんな方に向いていますか？</summary><div class="answer"><span class="a">A</span><p>フェイスラインのもたつきや頬のたるみが気になる方、結婚式など大切な日の前に整えたい方に多くご利用いただいています。肌のハリ・弾力が気になる方には、肌質ケアを組み合わせたメニューもございます。</p></div></details>
       <details><summary><span class="q">Q</span>1回でも変化を感じられますか？</summary><div class="answer"><span class="a">A</span><p>感じ方には個人差があります。カウンセリングで骨格や肌の状態を確認し、おすすめの通うペースもあわせてご案内します。（要確認：サロンの説明に合わせて調整）</p></div></details>
@@ -725,8 +684,8 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <section class="bg2" id="column">
   <div class="wrap">
     <div class="col-top">
-      <div class="head" style="margin:0"><p class="eyebrow">Column</p><h2 class="h-en">Beauty notes</h2><p class="h-ja">コラム</p></div>
-      <a class="textlink" href="column/">All columns <span>→</span></a>
+      <div class="head" style="margin:0"><h2 class="sec-title">コラム</h2></div>
+      <a class="textlink" href="column/">コラム一覧へ</a>
     </div>
     <div class="col-grid"><!-- COLUMN_LIST --></div>
   </div>
@@ -735,11 +694,11 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ お知らせ ============ -->
 <section id="news">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">News</p><h2 class="h-en">Information</h2><p class="h-ja">お知らせ</p></div>
+    <div class="head"><h2 class="sec-title">お知らせ</h2></div>
     <ul class="news">
-      <li><a href="#"><time datetime="2026-12-03">2026.12.03</time><span class="cat">Topics</span><span>公式ホームページを公開しました</span></a></li>
-      <li><a href="#"><time datetime="2026-12-01">2026.12.01</time><span class="cat">Campaign</span><span>初めての方限定 期間限定価格のご案内</span></a></li>
-      <li><a href="#"><time>----.--.--</time><span class="cat">Topics</span><span>サロン移転のお知らせ（日付・内容要確認）</span></a></li>
+      <li><a href="#"><time datetime="2026-12-03">2026.12.03</time><span class="cat">お知らせ</span><span>公式ホームページを公開しました</span></a></li>
+      <li><a href="#"><time datetime="2026-12-01">2026.12.01</time><span class="cat">キャンペーン</span><span>初めての方限定 期間限定価格のご案内</span></a></li>
+      <li><a href="#"><time>----.--.--</time><span class="cat">お知らせ</span><span>サロン移転のお知らせ（日付・内容要確認）</span></a></li>
     </ul>
   </div>
 </section>
@@ -748,11 +707,10 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <section class="contact" id="contact">
   <div class="photo"><img src="assets/photos/corridor.webp" alt=""></div>
   <div class="wrap">
-    <p class="eyebrow">Reservation</p>
-    <h2>Book your visit</h2>
+    <h2>ご予約・ご相談</h2>
     <p>ご予約はHOT PEPPER Beautyから24時間受け付けています。<br>メニュー選びのご相談はLINEからお気軽にどうぞ。</p>
     <div class="acts">
-      <a class="btn btn-w" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">Web予約（24時間）<span class="arr">→</span></a>
+      <a class="btn btn-w" href="https://beauty.hotpepper.jp/kr/slnH000557707/" target="_blank" rel="noopener">Web予約（24時間）</a>
       <a class="btn btn-o" href="#" data-todo="LINE公式URL">LINEで相談</a>
       <a class="btn btn-o" href="#" data-todo="電話番号">お電話</a>
     </div>
@@ -762,7 +720,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ アクセス ============ -->
 <section id="access">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Access</p><h2 class="h-en">Salon info</h2><p class="h-ja">店舗情報・アクセス</p></div>
+    <div class="head"><h2 class="sec-title">店舗情報・アクセス</h2></div>
     <div class="access">
       <dl>
         <dt>住所</dt><dd>〒154-0003（要確認）<br>東京都世田谷区野沢1-32-11 三軒茶屋ヒルズ202号室</dd>
@@ -776,7 +734,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
       <div>
       <iframe class="map" title="NAMUの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E9%87%8E%E6%B2%A21-32-11&z=16&output=embed"></iframe>
-      <p style="margin-top:14px"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E9%87%8E%E6%B2%A21-32-11" target="_blank" rel="noopener">Google Maps <span>→</span></a></p>
+      <p style="margin-top:14px"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E9%87%8E%E6%B2%A21-32-11" target="_blank" rel="noopener">Googleマップで開く</a></p>
       </div>
     </div>
   </div>
@@ -789,11 +747,11 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
     <div class="top">
       <a href="#top" class="logo"><b>N∧M<i>U</i></b><small>PROFESSIONAL BEAUTY SALON</small></a>
       <nav class="foot-nav" aria-label="フッターメニュー">
-        <a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#care">Care</a><a href="#room">Salon</a><a href="#voice">Voice</a><a href="#guide">Guide</a><a href="#column">Column</a><a href="#faq">FAQ</a><a href="#access">Access</a>
+        <a href="#concept">NAMUについて</a><a href="#menu">メニュー・料金</a><a href="#care">お悩みから選ぶ</a><a href="#room">店内</a><a href="#voice">お客様の声</a><a href="#guide">初めての方へ</a><a href="#column">コラム</a><a href="#faq">よくあるご質問</a><a href="#access">アクセス</a>
       </nav>
       <div style="font-size:12.5px;color:var(--ink-2);line-height:2">東京都世田谷区野沢1-32-11<br>三軒茶屋ヒルズ202号室<br>10:00〜19:00／不定休</div>
     </div>
-    <div class="bottom"><span>© 2026 NAMU Professional Beauty Salon</span><a href="#">Privacy policy</a></div>
+    <div class="bottom"><span>© 2026 NAMU Professional Beauty Salon</span><a href="#">プライバシーポリシー</a></div>
   </div>
 </footer>
 
@@ -812,13 +770,6 @@ document.querySelectorAll('.care-tab').forEach(tab=>tab.addEventListener('click'
   document.querySelectorAll('.care-panel').forEach(p=>p.hidden=p.id!==tab.getAttribute('aria-controls'));
 }));
 
-/* スクロールで表示。動かない環境でも2.5秒後には全部表示する */
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.documentElement.classList.add('js-reveal');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),2500);
-}
 </script>
 </body>
 </html>

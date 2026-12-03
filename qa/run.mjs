@@ -62,7 +62,10 @@ for (const font of FONTS) for (const pg of pages) {
     });
     await page.waitForTimeout(1300);
     await page.addScriptTag({ content: checks });
-    const issues = await page.evaluate(() => window.namuChecks());
+    // 画面の上で全体を調べ、いちばん下までスクロールして「固定バーに隠れる」をもう一度調べる
+    const atTop = await page.evaluate(() => { scrollTo(0, 0); return window.namuChecks(); });
+    const atBottom = await page.evaluate(() => { scrollTo(0, document.documentElement.scrollHeight); return window.namuChecks(); });
+    const issues = [...atTop.filter(i => i.kind !== '下の固定バーに隠れる'), ...atBottom.filter(i => i.kind === '下の固定バーに隠れる')];
     for (const i of issues) {
       if (isAllowed(pg, i)) continue;
       const label = pg + (font ? `（書体:${font}）` : '');
