@@ -1,0 +1,13 @@
+{
+  "name": "namu-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --drafts && node qa/run.mjs",
+    "ga": "node qa/ga.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -31,6 +31,7 @@ const SITE = {
   ja: 'ナム',
   area: '三軒茶屋',
   reserve: 'https://beauty.hotpepper.jp/kr/slnH000557707/',
+  ga4: process.env.GA4_ID || '', // 【要設定】GA4 の測定ID（G-XXXXXXX）。GA4_ID=G-〜 node build.mjs でも渡せる
   address: '東京都世田谷区野沢1-32-11 三軒茶屋ヒルズ202号室',
   hours: '10:00〜19:00／不定休',
   summary: '三軒茶屋（世田谷区野沢）の韓国式小顔・リフトアップ専門サロン。本場・韓国のリフティング技術で、たるみ・フェイスラインを骨格に合わせて整える。完全予約制の個室サロン。',
@@ -116,7 +117,7 @@ function loadColumns() {
     if (meta.draft === 'true' && !DRAFTS) continue;
     const slug = meta.slug || f.replace(/\.md$/, '');
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`columns/${f}：slug は半角の小文字・数字・ハイフンだけにしてください（${slug}）`);
-    list.push({ ...meta, slug, body, updated: meta.updated || meta.date, category: meta.category || 'コラム', image: meta.image || 'assets/photos/treatment.jpg', imageAlt: meta.imageAlt || meta.title });
+    list.push({ ...meta, slug, body, updated: meta.updated || meta.date, category: meta.category || 'コラム', image: meta.image || 'assets/photos/treatment.webp', ogImage: meta.ogImage || 'assets/og.jpg', imageAlt: meta.imageAlt || meta.title });
   }
   return list.sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -159,6 +160,7 @@ const ARTICLE_CSS = `
 .prose table{border-collapse:collapse;width:100%;font-size:13.5px}
 .prose th,.prose td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
 .prose th{font-weight:500;background:var(--bg-2)}
+.prose th:first-child,.prose td:first-child{width:8.5em;min-width:8.5em;word-break:keep-all}
 .toc{position:sticky;top:110px;align-self:start;font-size:12.5px;line-height:1.8}
 .toc p{font-family:var(--en);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
 .toc ol{list-style:none;border-left:1px solid var(--line)}
@@ -171,7 +173,8 @@ const ARTICLE_CSS = `
 .disclaimer{margin-top:28px;font-size:11.5px;color:var(--ink-3);line-height:1.9}
 .list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;padding:64px 0 120px}
 @media (max-width:900px){
-  .article-wrap{grid-template-columns:1fr;gap:0}
+  .article-wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .article-wrap > article{min-width:0}
   .toc{position:static;order:-1;margin-bottom:40px;padding:20px;background:var(--bg-2)}
   .toc ol{border:0}.toc li a{padding-left:0}
   .cta-box{grid-template-columns:1fr;padding:28px 22px}
@@ -249,7 +252,27 @@ const PREVIEW_BODY = `<div class="pv-switch" role="group" aria-label="色の確�
 const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',(document.documentElement.dataset.theme==='black'?'black':'white')===b.dataset.t));
 bs.forEach(b=>b.addEventListener('click',()=>{window.namuSetTheme&&window.namuSetTheme(b.dataset.t);sync()}));sync();})();
 </script>`;
-const withPreview = html => PREVIEW ? html.replace('</head>', PREVIEW_HEAD + '\n</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, PREVIEW_BODY + '\n</body>') : html;
+/* ---------- GA4（測定IDがあるときだけ入れる） ---------- */
+// 計測するクリック：reserve_click（ホットペッパー予約）/ line_click（LINE）/ tel_click（電話）/ map_click（地図）
+// どこで押されたかは link_location（header / sticky_bar / footer / セクションのid）で分かる
+const GA_HEAD = id => `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}'${PREVIEW ? ',{debug_mode:true}' : ''});</script>`;
+const GA_BODY = `<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a');if(!a||typeof gtag!=='function')return;
+  var href=a.getAttribute('href')||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim(),ev=null;
+  if(/hotpepper\\.jp/.test(href))ev='reserve_click';
+  else if(/line\\.me|lin\\.ee/.test(href)||a.dataset.todo==='LINE公式URL'||/LINE/.test(t))ev='line_click';
+  else if(/^tel:/.test(href)||a.dataset.todo==='電話番号')ev='tel_click';
+  else if(/google\\.[a-z.]+\\/maps/.test(href))ev='map_click';
+  if(!ev)return;
+  var sec=a.closest('header')?'header':a.closest('.sticky-cta')?'sticky_bar':a.closest('footer')?'footer':((a.closest('section[id],aside,[id]')||{}).id||'body');
+  gtag('event',ev,{link_location:sec,link_text:t.slice(0,40),link_url:a.href,transport_type:'beacon'});
+});
+</script>`;
+const withGA = html => SITE.ga4 ? html.replace('</head>', GA_HEAD(SITE.ga4) + '\n</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, GA_BODY + '\n</body>') : html;
+
+const withPreview = html => withGA(PREVIEW ? html.replace('</head>', PREVIEW_HEAD + '\n</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, PREVIEW_BODY + '\n</body>') : html);
 
 /* ---------- 書き出し ---------- */
 const columns = loadColumns();
@@ -292,7 +315,7 @@ ${html}
       { '@type': 'ListItem', position: 2, name: 'コラム', item: SITE.url + '/column/' },
       { '@type': 'ListItem', position: 3, name: c.title, item: url } ] },
   ];
-  write(`column/${c.slug}/index.html`, withPreview(shell({ root, title: `${c.title}｜${SITE.short} ${SITE.area}`, description: c.description, canonical: url, image: `${SITE.url}/${c.image}`, jsonld, body })));
+  write(`column/${c.slug}/index.html`, withPreview(shell({ root, title: `${c.title}｜${SITE.short} ${SITE.area}`, description: c.description, canonical: url, image: `${SITE.url}/${c.ogImage}`, jsonld, body })));
 }
 
 // コラム一覧
@@ -309,7 +332,7 @@ ${html}
 <div class="wrap list-grid">
   ${columns.length ? columns.map(c => card(c, root)).join('\n  ') : '<p class="col-empty">コラムは準備中です。</p>'}
 </div>`;
-  write('column/index.html', withPreview(shell({ root, title: `コラム｜${SITE.short} ${SITE.area}の韓国式小顔・リフトアップサロン`, description: `${SITE.area}の韓国式小顔・リフトアップサロン NAMU のコラム一覧。`, canonical: `${SITE.url}/column/`, image: `${SITE.url}/assets/photos/treatment.jpg`, jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'コラム', url: `${SITE.url}/column/`, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' } }], body })));
+  write('column/index.html', withPreview(shell({ root, title: `コラム｜${SITE.short} ${SITE.area}の韓国式小顔・リフトアップサロン`, description: `${SITE.area}の韓国式小顔・リフトアップサロン NAMU のコラム一覧。`, canonical: `${SITE.url}/column/`, image: `${SITE.url}/assets/og.jpg`, jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'コラム', url: `${SITE.url}/column/`, isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' } }], body })));
 }
 
 // トップ（コラム欄に最新3件。canonical を足す）
@@ -351,4 +374,5 @@ ${columns.map(c => `- [${c.title}](${SITE.url}/column/${c.slug}/)：${c.descript
 `);
 
 console.log(`書き出し完了：dist/（コラム ${columns.length} 件${DRAFTS ? '・下書きを含む' : ''}${PREVIEW ? '・確認用' : ''}）`);
+if (!SITE.ga4) console.log('※ GA4 の測定IDが未設定のため、計測タグは入っていません（GA4_ID=G-〜 で入ります）。');
 if (SITE.url.includes('example')) console.log('※ SITE_URL が仮のままです。本番前に build.mjs の url を書き換えるか、SITE_URL=https://〜 node build.mjs で実行してください。');

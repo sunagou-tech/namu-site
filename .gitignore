@@ -4,3 +4,5 @@ dist/
 node_modules/
 # Brain 用のメモ（ローカルのパスを含むので公開しない）
 使い方.md
+qa/report.json
+package-lock.json

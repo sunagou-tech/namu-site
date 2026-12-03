@@ -8,7 +8,7 @@
 <meta property="og:title" content="NAMU PROFESSIONAL BEAUTY SALON">
 <meta property="og:description" content="美しさを変えるのではなく、育てる。三軒茶屋の韓国式小顔・リフトアップ専門サロン。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/photos/treatment.jpg">
+<meta property="og:image" content="assets/og.jpg">
 <script>
 (function(){const r=document.documentElement;
 /* 色の切り替え：?theme=black / #black で黒。選んだ色はページを移っても続く（確認用） */
@@ -30,7 +30,7 @@ window.namuSetTheme=set;})();
   "name": "NAMU PROFESSIONAL BEAUTY SALON",
   "alternateName": "ナム",
   "description": "本場・韓国のリフティング技術で、たるみ・フェイスラインに特化した韓国式小顔・リフトアップ専門サロン",
-  "image": "assets/photos/treatment.jpg",
+  "image": "assets/og.jpg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "野沢1-32-11 三軒茶屋ヒルズ202号室",
@@ -94,6 +94,12 @@ img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 .photo{position:relative;overflow:hidden;background:var(--bg-3)}
+/* 改行の調整：最後の行に1〜2文字だけ残らないように（text-wrap:pretty）、日本語は文節で折り返す（auto-phrase） */
+p,li,dd,dt,th,td,figcaption,summary,blockquote,.who,.menu-row span,.h-ja{text-wrap:pretty;word-break:auto-phrase}
+h1,h2,h3,.ja-copy,.btn{text-wrap:balance;word-break:auto-phrase}
+.nobr{white-space:nowrap}
+/* グリッドの中身が文字の長さで横に広がらないように */
+.signature > *,.steps > *,.price-list li > *,.features > *,.room > *,.voices > *,.care-panel > *,.col-grid > *,.concept-grid > *,.staff > *,.access > *,.faq-grid > *{min-width:0}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---------- 見出し ---------- */
@@ -209,7 +215,7 @@ section{padding:140px 0}
 .price-group h3{display:flex;align-items:baseline;gap:18px;font-weight:400;font-size:15px;letter-spacing:.24em;margin-bottom:12px}
 .price-group h3 small{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase}
 .price-list{list-style:none}
-.price-list li{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:end;padding:24px 0;border-bottom:1px solid var(--line)}
+.price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:end;padding:24px 0;border-bottom:1px solid var(--line)}
 .price-list .tag{grid-column:1/-1;font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--leaf);text-transform:uppercase}
 .price-list .name{font-size:15px;letter-spacing:.08em;line-height:1.8}
 .price-list .name small{display:block;font-size:12px;color:var(--ink-3)}
@@ -263,7 +269,7 @@ section{padding:140px 0}
 .staff p{margin-top:32px;color:var(--ink-2);font-size:14.5px;line-height:2.4}
 
 /* ---------- 初めての方へ ---------- */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
 .step .photo{aspect-ratio:3/4;margin-bottom:22px}
 .step .no{font-family:var(--en);font-weight:300;font-size:13px;letter-spacing:.3em;color:var(--ink-3)}
 .step h3{font-weight:400;font-size:16px;letter-spacing:.16em;margin:4px 0 10px}
@@ -338,7 +344,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 /* ---------- レスポンシブ ---------- */
 @media (max-width:1100px){
   .nav{display:none}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:48px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
 }
 @media (max-width:900px){
   section{padding:104px 0}
@@ -355,7 +361,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   .features{grid-template-columns:1fr;gap:64px}
   .feature:nth-child(2){margin-top:0}
   .care-panel{grid-template-columns:1fr;gap:28px}
-  .signature{grid-template-columns:1fr}
+  .signature{grid-template-columns:minmax(0,1fr)}
   .signature .photo{min-height:260px}
   .signature .body{padding:36px 24px}
   .care-panel .photo{aspect-ratio:16/10}
@@ -365,7 +371,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   .voice-top{flex-direction:column;align-items:start}
   .voices{grid-template-columns:1fr}
   .voice,.voice + .voice{padding:32px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr;gap:40px 16px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}
 }
 @media (max-width:640px){
   body{font-size:13.5px}
@@ -429,13 +435,13 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
     </div>
   </div>
   <div class="hero-visual">
-    <div class="photo main"><img src="assets/photos/treatment.jpg" alt="韓国式リフティングの施術中の様子" style="object-position:55% 40%"></div>
-    <div class="photo sub"><img src="assets/photos/reception.jpg" alt="明るい受付" style="object-position:28% center"></div>
+    <div class="photo main"><img src="assets/photos/treatment.webp" alt="韓国式リフティングの施術中の様子" style="object-position:55% 40%"></div>
+    <div class="photo sub"><img src="assets/photos/reception.webp" alt="明るい受付" style="object-position:28% center"></div>
     <p class="hero-side">Face &amp; Body Care</p>
   </div>
 </section>
 
-<div class="reserve-line">
+<div class="reserve-line" id="reserve-line">
   <div class="wrap">
     <div class="info">
       <div><b>Open</b>10:00〜19:00／不定休</div>
@@ -454,8 +460,8 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   <span class="kr" aria-hidden="true">나무</span>
   <div class="wrap concept-grid">
     <div class="concept-photos reveal">
-      <div class="photo a"><img src="assets/photos/stairs.jpg" alt="サロンへ続く階段"></div>
-      <div class="photo b"><img src="assets/photos/corridor.jpg" alt="光の入る店内"></div>
+      <div class="photo a"><img src="assets/photos/stairs.webp" alt="サロンへ続く階段"></div>
+      <div class="photo b"><img src="assets/photos/corridor.webp" alt="光の入る店内"></div>
     </div>
     <div class="concept-text reveal">
       <p class="eyebrow">Concept</p>
@@ -473,19 +479,19 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
     <div class="head"><p class="eyebrow">Our Promise</p><h2 class="h-en">Three reasons</h2><p class="h-ja">NAMUが選ばれる理由</p></div>
     <div class="features">
       <article class="feature reveal">
-        <div class="photo"><img src="assets/photos/treatment.jpg" alt="リフティングの施術" style="object-position:62% 45%"></div>
+        <div class="photo"><img src="assets/photos/treatment.webp" alt="リフティングの施術" style="object-position:62% 45%"></div>
         <p class="no">01</p>
         <h3>韓国式リフティングに特化</h3>
         <p>本場・韓国で培ったチタニウムリフティングと超音波ソニックリフトで、たるみ・フェイスラインに絞ったケアを行います。</p>
       </article>
       <article class="feature reveal">
-        <div class="photo"><img src="assets/photos/reception.jpg" alt="カウンセリング" style="object-position:24% center"></div>
+        <div class="photo"><img src="assets/photos/reception.webp" alt="カウンセリング" style="object-position:24% center"></div>
         <p class="no">02</p>
         <h3>骨格に合わせたオーダーメイド</h3>
         <p>顔立ち・骨格・肌の状態を見ながら施術を組み立て、その人本来の自然で健康的な美しさへ導きます。</p>
       </article>
       <article class="feature reveal">
-        <div class="photo"><img src="assets/photos/bed.jpg" alt="完全個室の施術ベッド" style="object-position:85% 20%"></div>
+        <div class="photo"><img src="assets/photos/bed.webp" alt="完全個室の施術ベッド" style="object-position:85% 20%"></div>
         <p class="no">03</p>
         <h3>完全予約制のプライベート空間</h3>
         <p>ベッド2台の小さなサロン。個室・女性スタッフ・お子さま同伴可。1名での貸切にも対応しています。</p>
@@ -523,7 +529,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
       </div>
       <div>
         <div class="care-panel" role="tabpanel" id="p-face" aria-labelledby="t-face">
-          <div class="photo"><img src="assets/photos/treatment.jpg" alt="" style="object-position:68% 50%"></div>
+          <div class="photo"><img src="assets/photos/treatment.webp" alt="" style="object-position:68% 50%"></div>
           <div>
             <h3>小顔になりたい方へ</h3>
             <p>韓国式リフティングで、もたつく輪郭をすっきり。自分史上もっと好きなフェイスラインへ。</p>
@@ -532,7 +538,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
           </div>
         </div>
         <div class="care-panel" role="tabpanel" id="p-skin" aria-labelledby="t-skin" hidden>
-          <div class="photo"><img src="assets/photos/products.jpg" alt="" style="object-position:40% center"></div>
+          <div class="photo"><img src="assets/photos/products.webp" alt="" style="object-position:40% center"></div>
           <div>
             <h3>お肌をきれいにしたい方へ</h3>
             <p>リフトアップ＋肌質ケア。ハリ・弾力まで整え、育てる韓国美容。</p>
@@ -541,7 +547,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
           </div>
         </div>
         <div class="care-panel" role="tabpanel" id="p-body" aria-labelledby="t-body" hidden>
-          <div class="photo"><img src="assets/photos/bed.jpg" alt="" style="object-position:85% 20%"></div>
+          <div class="photo"><img src="assets/photos/bed.webp" alt="" style="object-position:85% 20%"></div>
           <div>
             <h3>ボディラインを整えたい方へ</h3>
             <p>フェイスラインから二の腕・お腹などボディまで、お悩みに合わせてトータルケア。ブライダルや大切な日に向けた集中ケアにも。</p>
@@ -558,7 +564,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   <div class="wrap price-wrap">
     <div class="head center"><p class="eyebrow">Menu &amp; Price</p><h2 class="h-en">Menu</h2><p class="h-ja">メニュー・料金</p></div>
     <article class="signature reveal">
-      <div class="photo"><img src="assets/photos/treatment.jpg" alt="チタニウムリフティングの施術" style="object-position:62% 45%"></div>
+      <div class="photo"><img src="assets/photos/treatment.webp" alt="チタニウムリフティングの施術" style="object-position:62% 45%"></div>
       <div class="body">
         <p class="tag">Signature · No.1</p>
         <h3>韓国チタニウムリフティング<br>＋超音波ソニックリフト</h3>
@@ -598,12 +604,12 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
     <div class="head"><p class="eyebrow">Room tour</p><h2 class="h-en">The salon</h2><p class="h-ja">店内のご紹介</p></div>
     <div class="room">
       <div class="video reveal">
-        <video src="assets/roomtour.mp4" poster="assets/photos/roomtour-poster.jpg" controls muted playsinline preload="none" aria-label="NAMU ルームツアー動画"></video>
+        <video src="assets/roomtour.mp4" poster="assets/photos/roomtour-poster.webp" controls muted playsinline preload="none" aria-label="NAMU ルームツアー動画"></video>
       </div>
-      <figure class="r1 reveal"><div class="photo"><img src="assets/photos/reception.jpg" alt="受付" style="object-position:30% center"></div><figcaption>Reception<small>受付・カウンセリング</small></figcaption></figure>
-      <figure class="r2 reveal"><div class="photo"><img src="assets/photos/bed.jpg" alt="施術ベッド" style="object-position:80% 20%"></div><figcaption>Private room<small>完全個室</small></figcaption></figure>
-      <figure class="r3 reveal"><div class="photo"><img src="assets/photos/wash.jpg" alt="パウダールーム" style="object-position:center 60%"></div><figcaption>Powder room<small>お支度スペース</small></figcaption></figure>
-      <figure class="r4 reveal"><div class="photo"><img src="assets/photos/products.jpg" alt="スキンケア" style="object-position:40% center"></div><figcaption>Skin care<small>ホームケアのご相談も</small></figcaption></figure>
+      <figure class="r1 reveal"><div class="photo"><img src="assets/photos/reception.webp" alt="受付" style="object-position:30% center"></div><figcaption>Reception<small>受付・カウンセリング</small></figcaption></figure>
+      <figure class="r2 reveal"><div class="photo"><img src="assets/photos/bed.webp" alt="施術ベッド" style="object-position:80% 20%"></div><figcaption>Private room<small>完全個室</small></figcaption></figure>
+      <figure class="r3 reveal"><div class="photo"><img src="assets/photos/wash.webp" alt="パウダールーム" style="object-position:center 60%"></div><figcaption>Powder room<small>お支度スペース</small></figcaption></figure>
+      <figure class="r4 reveal"><div class="photo"><img src="assets/photos/products.webp" alt="スキンケア" style="object-position:40% center"></div><figcaption>Skin care<small>ホームケアのご相談も</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -642,7 +648,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 <!-- ============ スタッフ ============ -->
 <section class="bg2" id="staff">
   <div class="wrap staff">
-    <div class="photo reveal"><img src="assets/photos/reception.jpg" alt="受付に立つスタッフ" style="object-position:22% center"></div>
+    <div class="photo reveal"><img src="assets/photos/reception.webp" alt="受付に立つスタッフ" style="object-position:22% center"></div>
     <div class="reveal">
       <p class="eyebrow">Staff</p>
       <p class="role">オーナー／韓国式リフティング施術者</p>
@@ -657,11 +663,11 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
   <div class="wrap">
     <div class="head"><p class="eyebrow">First visit guide</p><h2 class="h-en">Your first visit</h2><p class="h-ja">初めての方へ・ご来店の流れ</p></div>
     <ol class="steps">
-      <li class="step reveal"><div class="photo"><img src="assets/photos/reception.jpg" alt="" style="object-position:30% center"></div><p class="no">01</p><h3>ご予約</h3><p>HOT PEPPER Beautyから24時間ご予約いただけます。当日のご予約も承ります。ご質問はLINEでもどうぞ。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/stairs.jpg" alt=""></div><p class="no">02</p><h3>ご来店</h3><p>建物入口のオートロックで「202」を押し、解錠後に202号室へお越しください。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/corridor.jpg" alt="" style="object-position:60% center"></div><p class="no">03</p><h3>カウンセリング</h3><p>お悩みやなりたいイメージを伺い、骨格や肌の状態を見ながら施術内容をご提案します。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/treatment.jpg" alt="" style="object-position:62% 45%"></div><p class="no">04</p><h3>施術</h3><p>個室のプライベート空間で、リラックスしてお過ごしください。</p></li>
-      <li class="step reveal"><div class="photo"><img src="assets/photos/wash.jpg" alt="" style="object-position:center 60%"></div><p class="no">05</p><h3>アフターカウンセリング</h3><p>仕上がりを一緒に確認し、ホームケアや次回のご来店ペースをご案内します。</p></li>
+      <li class="step reveal"><div class="photo"><img src="assets/photos/reception.webp" alt="" style="object-position:30% center"></div><p class="no">01</p><h3>ご予約</h3><p>HOT PEPPER Beautyから24時間ご予約いただけます。当日のご予約も承ります。ご質問はLINEでもどうぞ。</p></li>
+      <li class="step reveal"><div class="photo"><img src="assets/photos/stairs.webp" alt=""></div><p class="no">02</p><h3>ご来店</h3><p>建物入口のオートロックで「202」を押し、解錠後に202号室へお越しください。</p></li>
+      <li class="step reveal"><div class="photo"><img src="assets/photos/corridor.webp" alt="" style="object-position:60% center"></div><p class="no">03</p><h3>カウンセリング</h3><p>お悩みやなりたいイメージを伺い、骨格や肌の状態を見ながら施術内容をご提案します。</p></li>
+      <li class="step reveal"><div class="photo"><img src="assets/photos/treatment.webp" alt="" style="object-position:62% 45%"></div><p class="no">04</p><h3>施術</h3><p>個室のプライベート空間で、リラックスして<span class="nobr">お過ごしください。</span></p></li>
+      <li class="step reveal"><div class="photo"><img src="assets/photos/wash.webp" alt="" style="object-position:center 60%"></div><p class="no">05</p><h3>アフターケア</h3><p>仕上がりを一緒に確認し、ホームケアや次回のご来店ペースをご案内します。</p></li>
     </ol>
   </div>
 </section>
@@ -712,7 +718,7 @@ footer .bottom{display:flex;justify-content:space-between;margin-top:72px;paddin
 
 <!-- ============ 予約 ============ -->
 <section class="contact" id="contact">
-  <div class="photo"><img src="assets/photos/corridor.jpg" alt=""></div>
+  <div class="photo"><img src="assets/photos/corridor.webp" alt=""></div>
   <div class="wrap">
     <p class="eyebrow">Reservation</p>
     <h2>Book your visit</h2>

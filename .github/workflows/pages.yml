@@ -1,5 +1,6 @@
 # main に push すると、確認用サイトを GitHub Pages に公開する
 # （検索に出さない・白／黒の切り替え付き・下書きの記事も表示）
+# 先に表示チェックを行い、問題が見つかったら公開しない
 name: Preview on GitHub Pages
 
 on:
@@ -29,6 +30,16 @@ jobs:
       - run: node build.mjs --preview --drafts
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          GA4_ID: ${{ vars.GA4_ID }}  # リポジトリの Settings → Variables に GA4_ID を入れると計測タグが入る
+      # 表示チェック（320/540/840/1140/1280 の前後1px）。問題があればここで止まり、公開されない
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node qa/run.mjs
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: qa/report.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

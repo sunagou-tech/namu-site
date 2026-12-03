@@ -4,7 +4,7 @@ description: 三軒茶屋で小顔・リフトアップのエステを探すと�
 date: 2026-12-03
 slug: sangenjaya-lift-salon-choose
 category: サロン選び
-image: assets/photos/treatment.jpg
+image: assets/photos/treatment.webp
 imageAlt: NAMUでのリフティングの施術
 draft: true
 ---
